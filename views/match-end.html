@@ -1,0 +1,113 @@
+<section class="match-end" id="matchEnd" data-outcome="victory">
+  <!-- En-tête résultat -->
+  <header class="end-hero">
+    <div class="end-mode-pill" id="endModePill">DONMAN MODE · MATCH-2026-01</div>
+    <h1 class="end-title" id="endTitle">VICTOIRE</h1>
+    <p class="end-subtitle" id="endSubtitle">
+      TchambaMSK a pris le dernier bâtonnet. En Donman, le dernier bâtonnet gagne.
+    </p>
+  </header>
+
+  <!-- Duel central -->
+  <div class="end-duel">
+    <article class="duel-player is-winner" id="endP0">
+      <div class="duel-avatar duel-avatar-winner" data-avatar>TM</div>
+      <div class="duel-badge" data-badge>WINNER</div>
+      <div class="duel-name" data-name>TchambaMSK</div>
+      <div class="duel-score" data-score>
+        1200 → 1205 pts <span class="delta-pos">(+5 pts)</span>
+      </div>
+    </article>
+
+    <div class="duel-vs">VS</div>
+
+    <article class="duel-player" id="endP1">
+      <div class="duel-avatar duel-avatar-loser" data-avatar>BK</div>
+      <div class="duel-badge" data-badge hidden>WINNER</div>
+      <div class="duel-name" data-name>Baak</div>
+      <div class="duel-score" data-score>
+        1185 → 1180 pts <span class="delta-neg">(-5 pts)</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- 3 cartes de synthèse -->
+  <div class="end-grid">
+    <!-- Carte 1 : Changement de score -->
+    <section class="end-card">
+      <h2 class="end-card-title">CHANGEMENT DE SCORE</h2>
+      <div class="score-delta" id="endScoreDelta">+5 POINTS</div>
+      <div class="score-current">Score actuel: <b id="endCurrentScore">1205 pts</b></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="endProgressFill" style="width: 72%"></div>
+      </div>
+      <div class="score-streak" id="endStreak">Série de victoires: 3 · Niveau: Champion</div>
+    </section>
+
+    <!-- Carte 2 : Résumé de la partie -->
+    <section class="end-card">
+      <h2 class="end-card-title">RÉSUMÉ DE LA PARTIE</h2>
+      <dl class="summary-list">
+        <div><dt>Durée</dt><dd id="sumDuration">9:45</dd></div>
+        <div><dt>Coups joués</dt><dd id="sumMoves">9</dd></div>
+        <div><dt>Joker activé</dt><dd id="sumJoker">TchambaMSK (coup 5)</dd></div>
+        <div><dt>Temps moyen</dt><dd id="sumAvgTime">2:36 vs 3:40</dd></div>
+        <div><dt>Spectateurs</dt><dd id="sumSpectators">124</dd></div>
+        <div><dt>Empreinte finale</dt><dd class="hash-ok" id="sumHash">#NIM-892F-OK (Vérifiée)</dd></div>
+      </dl>
+    </section>
+
+    <!-- Carte 3 : Prochain adversaire (Arcade) -->
+    <section class="end-card">
+      <h2 class="end-card-title">PROCHAIN ADVERSAIRE (ARCADE)</h2>
+      <div class="next-opp">
+        <div class="next-opp-info">
+          <div class="next-opp-heading">Prochain adversaire</div>
+          <div class="next-opp-row">
+            <div class="next-opp-avatar" id="nextOppAvatar">L</div>
+            <div>
+              <div class="next-opp-name" id="nextOppName">Lina · 1230 pts</div>
+              <div class="next-opp-sub" id="nextOppSub">Première spectatrice en file d'attente</div>
+            </div>
+          </div>
+        </div>
+        <div class="mini-ring">
+          <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+            <circle class="mini-ring-bg" cx="34" cy="34" r="29" />
+            <circle class="mini-ring-fg" id="nextOppRingFg" cx="34" cy="34" r="29" />
+          </svg>
+          <span id="nextOppTimer">15s</span>
+        </div>
+      </div>
+      <p class="next-opp-hint">Préparez-vous à jouer ou passez en spectateur</p>
+    </section>
+  </div>
+
+  <!-- Progression Mode Arcade -->
+  <section class="end-card arcade-track-card">
+    <h2 class="end-card-title">PROGRESSION MODE ARCADE — PROCHAIN ADVERSAIRE</h2>
+    <div class="arcade-rail">
+      <div class="arcade-line" aria-hidden="true"></div>
+      <ol class="arcade-steps" id="arcadeSteps"></ol>
+    </div>
+  </section>
+
+  <!-- Barre d'actions finale -->
+  <footer class="end-actions">
+    <div class="end-buttons">
+      <button class="btn-end primary" id="btnNextMatch" type="button">
+        Jouer contre Lina [Match suivant]
+      </button>
+      <button class="btn-end danger" id="btnRematch" type="button">
+        Revanche avec Baak
+      </button>
+      <button class="btn-end ghost" id="btnGoSpectator" type="button">
+        Devenir spectateur
+      </button>
+      <button class="btn-end ghost" id="btnGoHome" type="button">
+        Retour à l'accueil
+      </button>
+    </div>
+    <div class="end-footer-note">Match sauvegardé localement · Replay disponible</div>
+  </footer>
+</section>
