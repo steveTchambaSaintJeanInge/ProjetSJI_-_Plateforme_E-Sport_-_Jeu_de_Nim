@@ -1,0 +1,114 @@
+<section class="arena" id="arena" data-mode="spectator">
+  <!-- En-tête Spectateur -->
+  <header class="spec-topbar">
+    <div>
+      <h1 class="spec-title" id="specTitle">ARÈNE SPECTATEUR · MODE MBOUTMAN</h1>
+      <p class="spec-meta" id="specMeta">
+        MATCH EN DIRECT · SPECTATEURS : 0 · HÔTE : — · Retrait sur la 1re ligne / Réapprovisionnement par le bas
+      </p>
+    </div>
+  </header>
+
+  <!-- Grille principale : Challenger + Top | Plateau + CTA | Adversaire + Chat + File -->
+  <div class="arena-grid">
+    <aside class="left-column">
+      <div class="player-card" id="p0">
+        <div class="player-avatar" data-avatar>J1</div>
+        <div class="player-header">
+          <h2 class="player-name" data-name>Joueur 1</h2>
+          <div class="player-role" data-role>Challenger</div>
+        </div>
+
+        <div class="timer-ring" id="timerRing0">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-bg" cx="64" cy="64" r="56" />
+            <circle class="ring-fg" id="ringFg0" cx="64" cy="64" r="56" />
+          </svg>
+          <div class="timer-text">
+            <span class="timer-val" data-timer>15s</span>
+            <span class="timer-turn" data-turn-label>Tour de…</span>
+          </div>
+        </div>
+
+        <div class="player-stats">
+          <div class="stat-row"><span>Score:</span><b data-score>0 pts</b></div>
+          <div class="stat-row"><span>Parties:</span><b data-games>0</b></div>
+          <div class="stat-row"><span>Victoires:</span><b data-wins>0</b></div>
+          <div class="stat-row"><span>MP:</span><b data-mp>0</b></div>
+          <div class="stat-row"><span>Ping:</span><b data-ping>14ms</b></div>
+        </div>
+      </div>
+
+      <section class="leaderboard-card" aria-label="Top joueurs de la semaine">
+        <h3 class="side-card-title">Top Joueurs de la semaine</h3>
+        <ol class="leaderboard-list" id="leaderboardList"></ol>
+      </section>
+    </aside>
+
+    <main class="arena-center">
+      <div class="rule-pill" id="specRulePill">
+        MBOUTMAN MODE · LE DERNIER BÂTONNET PRIS PERD
+      </div>
+
+      <div class="board-shell">
+        <div class="board-rows" id="board" aria-label="Plateau du Jeu de Nim"></div>
+      </div>
+
+      <div class="arena-actions spec-cta-wrap">
+        <button class="btn-ask-play" id="btnAskPlay" type="button">
+          <span class="play-tri" aria-hidden="true">▶</span>
+          <span>DEMANDER À JOUER</span>
+          <kbd>R</kbd>
+        </button>
+        <div class="spec-hash-pill" id="specHashBadge">
+          ✓ Hash coup: #NIM-892F · Empreinte validée
+        </div>
+      </div>
+    </main>
+
+    <aside class="right-column">
+      <div class="player-card" id="p1">
+        <div class="player-avatar" data-avatar>J2</div>
+        <div class="player-header">
+          <h2 class="player-name" data-name>Joueur 2</h2>
+          <div class="player-role" data-role>Adversaire</div>
+        </div>
+
+        <div class="timer-ring inactive" id="timerRing1">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-bg" cx="64" cy="64" r="56" />
+            <circle class="ring-fg" id="ringFg1" cx="64" cy="64" r="56" />
+          </svg>
+          <div class="timer-text">
+            <span class="timer-val" data-timer>00s</span>
+            <span class="timer-turn" data-turn-label>En attente</span>
+          </div>
+        </div>
+
+        <div class="player-stats">
+          <div class="stat-row"><span>Score:</span><b data-score>0 pts</b></div>
+          <div class="stat-row"><span>Parties:</span><b data-games>0</b></div>
+          <div class="stat-row"><span>Victoires:</span><b data-wins>0</b></div>
+          <div class="stat-row"><span>MP:</span><b data-mp>0</b></div>
+          <div class="stat-row"><span>Ping:</span><b data-ping>14ms</b></div>
+        </div>
+      </div>
+
+      <!-- CHAT LIVE (vide au démarrage) -->
+      <div class="chat-panel">
+        <div class="chat-title" id="chatTitle">CHAT DE L'ARÈNE &amp; SPECTATEURS</div>
+        <ul class="chat-messages" id="chatList" aria-live="polite"></ul>
+        <form class="chat-input-row" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Saisir un message…" maxlength="80" autocomplete="off">
+          <button id="chatSend" type="submit">Envoyer</button>
+        </form>
+      </div>
+
+      <section class="queue-card" aria-label="File des demandes de jeu">
+        <h3 class="side-card-title">File des demandes de jeu</h3>
+        <ol class="queue-list" id="queueList"></ol>
+        <button class="btn-queue-add" id="btnQueueAdd" type="button">+ Demander à jouer</button>
+      </section>
+    </aside>
+  </div>
+</section>
