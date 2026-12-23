@@ -1,0 +1,147 @@
+<section class="arena" id="arena" data-mode="player">
+  <!-- Barre supérieure : Réseau | Mode + Joker | Hash + Manche -->
+  <header class="arena-header">
+    <div class="arena-header-left">
+      <div class="net-status" id="netStatus">
+        <span class="net-dot online" id="netDot"></span>
+        <span id="netLabel">P2P Connecté · Ping: 12ms</span>
+      </div>
+      <div class="net-sub">Matches<br><span id="netPing">Ping: 12ms</span></div>
+    </div>
+
+    <div class="arena-header-center">
+      <div class="mode-banner" id="modeBanner">
+        <h1 class="mode-title" id="modeTitle">MODE MBOUTMAN</h1>
+        <p class="mode-subtitle" id="modeSubtitle">
+          RETRAIT LIGNE 1 / RÉAPPROVISIONNEMENT PAR LE BAS
+        </p>
+      </div>
+
+      <div class="joker-banner" id="jokerBanner" role="status">
+        <span class="joker-warn-icon" aria-hidden="true">⚠</span>
+        <span id="jokerBannerText">JOKER DISPONIBLE – INVERSION DE MODE</span>
+      </div>
+    </div>
+
+    <div class="arena-header-right">
+      <div class="hash-pill" id="hashPill">
+        <span class="check-icon" aria-hidden="true">✓</span>
+        <span id="hashBadge">Hash coup: #A9F4-82C1 · Vérifié</span>
+      </div>
+      <div class="round-box">
+        <div class="round-fr" id="roundFr">MANCHE 1</div>
+        <div class="round-en" id="roundEn">ROUND 1</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grille principale : Joueur 1 | Plateau & Actions | Joueur 2 & Chat -->
+  <div class="arena-grid">
+    <aside class="left-column">
+      <div class="player-card" id="p0">
+        <div class="player-avatar" data-avatar>J1</div>
+        <div class="player-header">
+          <h2 class="player-name" data-name>Joueur 1</h2>
+          <div class="player-role" data-role>Joueur 1 · Hôte</div>
+        </div>
+
+        <div class="timer-ring" id="timerRing0">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-bg" cx="64" cy="64" r="56" />
+            <circle class="ring-fg" id="ringFg0" cx="64" cy="64" r="56" />
+          </svg>
+          <div class="timer-text">
+            <span class="timer-val" data-timer>0:15</span>
+            <span class="timer-max" data-timer-max>out / 15s</span>
+          </div>
+        </div>
+
+        <div class="player-stats">
+          <div class="stat-row"><span>Score:</span><b data-score>0 pts</b></div>
+          <div class="stat-row"><span>Parties:</span><b data-games>0</b></div>
+          <div class="stat-row"><span>Victoires:</span><b data-wins>0</b></div>
+          <div class="stat-row"><span>Joker:</span><b data-joker>Disponible</b></div>
+          <div class="stat-row"><span>Délai de déconnexion:</span><b data-disconnect>15s</b></div>
+        </div>
+
+        <button class="btn-host-switch" id="btnHostToSpec" type="button" hidden>
+          Passer Hôte → Spectateur
+        </button>
+      </div>
+    </aside>
+
+    <main class="arena-center">
+      <div class="board-shell">
+        <div class="board-rows" id="board" aria-label="Plateau du Jeu de Nim"></div>
+        <div class="board-footer-label" id="boardFooterLabel">
+          Réapprovisionnement par le bas · Max 4 bâtonnets / tour
+        </div>
+      </div>
+
+      <div class="arena-actions">
+        <button class="btn-action btn-joker" id="btnJoker" type="button">
+          ↻ UTILISER LE JOKER <kbd>[J]</kbd>
+        </button>
+        <button class="btn-action btn-validate" id="btnValid" type="button" disabled>
+          VALIDER LE RETRAIT
+        </button>
+        <div class="selected-counter" id="selectedCounter">
+          <span class="match-mini" aria-hidden="true"></span>
+          <span id="countText">0 / 4 BÂTONNET SÉLECTIONNÉ</span>
+        </div>
+      </div>
+
+      <div class="action-toast" id="actionToast" role="status">
+        <span class="toast-info" aria-hidden="true">i</span>
+        <span id="toastText">En attente du premier coup…</span>
+        <button class="toast-close" id="btnCloseToast" type="button" aria-label="Fermer">×</button>
+      </div>
+    </main>
+
+    <aside class="right-column">
+      <div class="player-card" id="p1">
+        <div class="player-avatar" data-avatar>J2</div>
+        <div class="player-header">
+          <h2 class="player-name" data-name>Joueur 2</h2>
+          <div class="player-role" data-role>Joueur 2 · Invité</div>
+        </div>
+
+        <div class="timer-ring inactive" id="timerRing1">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-bg" cx="64" cy="64" r="56" />
+            <circle class="ring-fg" id="ringFg1" cx="64" cy="64" r="56" />
+          </svg>
+          <div class="timer-text">
+            <span class="timer-val" data-timer>0:00</span>
+            <span class="timer-max" data-timer-max>out / 15s</span>
+          </div>
+        </div>
+
+        <div class="player-stats">
+          <div class="stat-row"><span>Score:</span><b data-score>0 pts</b></div>
+          <div class="stat-row"><span>Parties:</span><b data-games>0</b></div>
+          <div class="stat-row"><span>Victoires:</span><b data-wins>0</b></div>
+          <div class="stat-row"><span>Joker:</span><b data-joker>Disponible</b></div>
+          <div class="stat-row"><span>Délai de déconnexion:</span><b data-disconnect>15s</b></div>
+        </div>
+
+        <button class="btn-host-switch" id="btnHostToSpec1" type="button" hidden>
+          Passer Hôte → Spectateur
+        </button>
+      </div>
+
+      <!-- CHAT EN DIRECT (vide au démarrage, réservé aux spectateurs) -->
+      <div class="chat-panel">
+        <div class="chat-title" id="chatTitle">CHAT DE L'ARÈNE &amp; SPECTATEURS</div>
+        <ul class="chat-messages" id="chatList" aria-live="polite"></ul>
+        <form class="chat-input-row" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Réservé aux spectateurs…" maxlength="80" autocomplete="off" disabled>
+          <button id="chatSend" type="submit" disabled>Envoyer</button>
+        </form>
+        <div class="chat-meta" id="chatMeta">
+          Spectateurs: <b id="chatSpecCount">0</b> · File d'attente: <span id="queueNames">—</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
