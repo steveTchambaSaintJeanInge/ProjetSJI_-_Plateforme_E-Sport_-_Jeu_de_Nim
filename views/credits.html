@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crédits - Le Jeu de Nim</title>
+    <link rel="stylesheet" href="../css/credits.css">
+    <link rel="stylesheet" href="../css/navBar.css">
+</head>
+<body>
+
+    <!-- 1. Barre de navigation -->
+    <header class="barre-navigation" id="barre-navigation">
+        <nav id="nav_bar">
+                <div id="nav_inner">
+                    <a href="#" id="nav_logo">
+                        <img src="../assets/logoJeuDeNim.jpeg" alt="" id="le_jeu_de_nim_logo">
+                    </a>
+                    <ul id="nav_links">
+                        <li><a href="home.html" class="active">ACCUEIL</a></li>
+                        <li><a href="tournament.html">TOURNOIS</a></li>
+                        <li><a href="stats.html">STATS</a></li>
+                        <li><a href="replays.html">REPLAYS</a></li>
+                        <li><a href="community.html">COMMUNAUTE</a></li>
+                        <li><a href="doc.html">DOCS PDF</a></li>
+                        <li><a href="credits.html">CREDITS</a></li>
+                    </ul>
+                    <ul id="nav_right">
+                        <li id="p2p_status"></li> <!-- Content will be generated directly from javascript it will be of the form "P2P Status: Online . 3,420 Players(represents players connected in the P2P network)"-->
+                        <li id="player_info"></li> <!-- content will be generated in the form "profil picture  player name and points as ELO: 1420" -->
+                    </ul>
+                </div>
+            </nav>
+    </header>
+
+    <!-- 2. Contenu principal -->
+    <main class="zone-principale" id="zone-principale">
+        <section class="carte-credits" id="carte-credits">
+            <h1 class="titre-credits" id="titre-credits">CRÉDITS &amp; RÉALISATIONS DE BASE</h1>
+
+            <!-- Projet -->
+            <div class="bloc-section" id="bloc-projet">
+                <h2 class="titre-section">LE PROJET</h2>
+                <p class="texte-projet">
+                    Plateforme E-Sport P2P en JS pur (POO, HTML, CSS, Bootstrap sans template, localStorage, Peer.js, Chart.js, PDF.js).
+                    Réalisée dans le cadre de l'EC ISI3195 — Niveau 3 ISI, Semestre 1, 2026-2027.
+                </p>
+                <div class="liste-badges-tech">
+                    <span class="badge-tech">100% Côté Client</span>
+                    <span class="badge-tech">Sans Backend</span>
+                    <span class="badge-tech">PeerJS P2P</span>
+                    <span class="badge-tech">Chart.js</span>
+                    <span class="badge-tech">PDF.js</span>
+                    <span class="badge-tech">localStorage</span>
+                </div>
+            </div>
+
+            <!-- Équipe -->
+            <div class="bloc-section" id="bloc-equipe">
+                <h2 class="titre-section">ÉQUIPE DE DÉVELOPPEMENT (GROUPE 5)</h2>
+                <div class="grille-equipe">
+                    <article class="carte-membre" id="membre-1">
+                        <div class="avatar-membre">MR</div>
+                        <div>
+                            <h3 class="nom-membre">MANGA MVOUE<br>Richardine Sarah</h3>
+                            <p class="role-membre">Salons, Rôles, Raccourcis &amp; Tournois</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-membre" id="membre-2">
+                        <div class="avatar-membre">BB</div>
+                        <div>
+                            <h3 class="nom-membre">BA'ANA SAPOUMA<br>Bobby Mike Neary</h3>
+                            <p class="role-membre">Arène, Minuteurs, Pop-ups &amp; Design</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-membre" id="membre-3">
+                        <div class="avatar-membre">MA</div>
+                        <div>
+                            <h3 class="nom-membre">MASSANGO TANGA<br>Axel-Fred</h3>
+                            <p class="role-membre">Replay, Statistiques &amp; PDF.js</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-membre" id="membre-4">
+                        <div class="avatar-membre">TS</div>
+                        <div>
+                            <h3 class="nom-membre">TCHAMBA MBASSEUNE<br>Steve Karell</h3>
+                            <p class="role-membre">Lead Core Engine, P2P &amp; Intégration</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-membre" id="membre-5">
+                        <div class="avatar-membre">NA</div>
+                        <div>
+                            <h3 class="nom-membre">NZOOH NGOUMTSA<br>Anastasie Manuella</h3>
+                            <p class="role-membre">Crédits, 404 &amp; Assurance Qualité</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Encadrement & établissement -->
+            <div class="bas-carte-credits">
+                <div class="bloc-encadrement" id="bloc-encadrement">
+                    <h2 class="titre-section">ENCADREMENT</h2>
+                    <p class="encadrant-nom">Supervisé par M. Arthur PESSA</p>
+                    <p class="encadrant-role">Enseignant Responsable de l'EC ISI3195, Technologies et Programmation Web 1</p>
+                </div>
+
+                <div class="bloc-etablissement" id="bloc-etablissement">
+                    <img src="../assets/docs/logoJeuDeNim.jpeg" alt="Saint Jean Ingénieur" class="logo-etablissement">
+                    <div>
+                        <p class="nom-etablissement">SAINT JEAN INGÉNIEUR — INSTITUT UNIVERSITAIRE</p>
+                        <p class="departement-etablissement">Département Informatique et Système d'Information · Yaoundé, Cameroun</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. Pied de page -->
+    <footer class="pied-de-page" id="pied-de-page">
+        <p>République du Cameroun · Paix · Travail · Patrie · Saint Jean Ingénieur · SJI 2026-2027</p>
+    </footer>
+
+</body>
+</html>
