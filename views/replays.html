@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>LE JEU DE NIM - BASE TEMPLATE</title>
+            <link rel="stylesheet" href="../css/base.css">
+            <link rel="stylesheet" href="../css/navBar.css">
+            <script type="module" src="/js/ui/replayviewer.js"></script>
+        </head>
+        <body>
+            <nav id="nav_bar">
+                <div id="nav_inner">
+                    <a href="#" id="nav_logo">
+                        <img src="../assets/logoJeuDeNim.jpeg" alt="" id="le_jeu_de_nim_logo">
+                    </a>
+                    <ul id="nav_links">
+                        <li><a href="home.html" class="active">ACCUEIL</a></li>
+                        <li><a href="tournament.html">TOURNOIS</a></li>
+                        <li><a href="stats.html">STATS</a></li>
+                        <li><a href="replays.html">REPLAYS</a></li>
+                        <li><a href="community.html">COMMUNAUTE</a></li>
+                        <li><a href="doc.html">DOCS PDF</a></li>
+                        <li><a href="credits.html">CREDITS</a></li>
+                    </ul>
+                    <ul id="nav_right">
+                        <li id="p2p_status"></li> <!-- Content will be generated directly from javascript it will be of the form "P2P Status: Online . 3,420 Players(represents players connected in the P2P network)"-->
+                        <li id="player_info"></li> <!-- content will be generated in the form "profil picture  player name and points as ELO: 1420" -->
+                    </ul>
+                </div>
+            </nav>
+
+            <main>
+     <section aria-labelledby="replay-title">
+      <header>
+        <h1 id="replay-title">Lecteur de replays coup par coup</h1>
+        <p id="replay-match-meta">MATCH-2026-DEMO · TchambaMSK vs Baak</p>
+      </header>
+
+      <!-- Import / Export / Synchronisation Stats -->
+    <section aria-label="Actions sur les fichiers de replay">
+        <div>
+          <label for="replay-file-input">Charger un replay (.json ou .csv)</label>
+          <input id="replay-file-input" type="file" accept=".json,.csv,application/json,text/csv">
+        </div>
+
+        <div role="group" aria-label="Export et intégration">
+          <button type="button" id="export-replay-json">Exporter JSON</button>
+          <button type="button" id="export-replay-csv">Exporter CSV</button>
+          <button type="button" id="import-replay-stats">Importer dans les stats</button>
+        </div>
+      </section>
+
+      <!-- Badges d'état, anti-triche et SHA-256 -->
+      <section aria-label="Indicateurs de la diapositive">
+        <span id="replay-mode-badge">Mode : MBOUTMAN</span>
+        <span id="replay-timing-badge">Temps : —</span>
+        <span id="replay-integrity-badge" role="status" aria-live="polite">Intégrité : Vérification...</span>
+      </section>
+
+      <!-- Navigation slides -->
+      <nav aria-label="Navigation coup par coup">
+        <button type="button" id="replay-prev">Précédent</button>
+        <span id="replay-slide-indicator">Slide 1 / 1</span>
+        <button type="button" id="replay-next">Suivant</button>
+      </nav>
+
+      <!-- Plateau en lecture seule -->
+      <section aria-label="Plateau du replay">
+        <p id="replay-move-summary">État initial du plateau</p>
+        <div id="replay-board" aria-live="polite"></div>
+      </section>
+
+      <!-- Empreinte cryptographique du coup courant -->
+      <aside aria-label="Empreinte numérique">
+        <h2>Empreinte SHA-256</h2>
+        <code id="replay-hash-text">GENESIS</code>
+      </aside>
+    </section>
+                
+            </main>
+            <footer class="footer">
+
+            </footer>
+        </body>
+    </html>
+
+
+
+
+
+<!-- TEMPLATE BY GROUP 5 - SAINT JEAN INGENIEUR - INGE 3 ISI ANGLO - 2026/2027 -->
