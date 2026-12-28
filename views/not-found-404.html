@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erreur 404 - Le Jeu de Nim</title>
+    <link rel="stylesheet" href="../css/404.css">
+</head>
+<body>
+
+    <!-- 1. BARRE DE NAVIGATION -->
+    <header class="barre-navigation">
+
+        <!-- Logo -->
+        <a href="index.html" class="bloc-logo" id="lien-logo-projet" aria-label="Le Jeu de Nim - Projet Saint Jean">
+            <img src="../assets/docs/logoJeuDeNim.jpeg" alt="Le Jeu de Nim - Projet Saint Jean" class="image-logo" id="logo-projet">
+        </a>
+
+        <!-- Menu principal -->
+        <nav class="menu-principal" aria-label="Navigation principale">
+            <a href="index.html" class="lien-menu lien-actif" id="lien-accueil">ACCUEIL</a>
+            <a href="tournois.html" class="lien-menu" id="lien-tournois">TOURNOIS</a>
+            <a href="stats.html" class="lien-menu" id="lien-stats">STATS</a>
+            <a href="replays.html" class="lien-menu" id="lien-replays">REPLAYS</a>
+            <a href="communaute.html" class="lien-menu" id="lien-communaute">COMMUNAUTÉ</a>
+            <a href="docs.html" class="lien-menu" id="lien-docs">DOCS PDF</a>
+            <a href="credits.html" class="lien-menu" id="lien-credits">CRÉDITS</a>
+        </nav>
+
+        <!-- Badge P2P modifiable -->
+        <div class="badge-statut-p2p statut-en-ligne" id="badge-p2p">
+            <span class="point-statut" id="point-p2p"></span>
+            <span class="texte-statut" id="texte-statut-p2p">P2P : En ligne</span>
+            <span class="texte-statut-gris">
+                · <span id="nombre-joueurs-p2p">3 420</span> Joueurs
+                · Peer ID : <span id="peer-id-p2p">NIM-892F</span>
+            </span>
+        </div>
+
+        <!-- Profil joueur -->
+        <div class="bloc-profil-joueur" id="profil-joueur">
+            <div class="photo-profil" id="initiales-joueur">TM</div>
+            <div class="infos-joueur">
+                <p class="nom-joueur">
+                    <span id="pseudo-joueur">TchambaMSK</span> · <span id="points-joueur">1200 pts</span>
+                </p>
+                <p class="points-elo">ELO <span id="elo-joueur">1200 pts</span></p>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- 2. CONTENU PRINCIPAL (CARTE 404) -->
+    <main class="zone-principale">
+
+        <section class="carte-erreur" id="carte-erreur">
+
+            <!-- Image 404 -->
+            <div class="conteneur-image-404">
+                <img src="../assets/docs/404.jpeg" alt="Erreur 404 avec des allumettes" class="image-404" id="image-404">
+            </div>
+
+            <!-- Titre et explication -->
+            <h2 class="titre-erreur" id="titre-erreur">ERREUR 404 — SALON OU PAGE INTROUVABLE</h2>
+            <p class="description-erreur" id="description-erreur">
+                Le salon recherché n'existe pas ou la connexion P2P a expiré.<br>
+                Vérifiez le code de salon partagé (ex : <strong id="exemple-code-salon">NIM-892F-P2P</strong>) ou retournez au lobby principal.
+            </p>
+
+            <!-- Encadré de diagnostic technique -->
+            <div class="encadre-details-techniques" id="encadre-diagnostic">
+                <p>Code erreur : <span class="valeur-technique" id="code-erreur">ERR_ROOM_NOT_FOUND</span></p>
+                <p>Statut P2P : <span class="valeur-technique" id="diagnostic-p2p">En ligne (Signalisation Peer.js fonctionnelle)</span></p>
+                <p>Vérification locale : <span class="valeur-technique" id="verification-locale">Aucun salon actif trouvé sous cet identifiant dans localStorage</span></p>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="groupe-boutons">
+                <a href="index.html" class="bouton bouton-bleu" id="bouton-lobby">
+                    RETOUR À L'ACCUEIL / LOBBY
+                </a>
+                <a href="#creer-salon" class="bouton bouton-gris" id="bouton-creer-salon">
+                    CRÉER UN NOUVEAU SALON [Alt + N]
+                </a>
+                <a href="#rejoindre-salon" class="bouton bouton-gris" id="bouton-rejoindre-salon">
+                    REJOINDRE UN AUTRE SALON
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 3. PIED DE PAGE -->
+    <footer class="pied-de-page">
+        <p id="texte-pied-de-page">Jeu de Nim — Projet Saint Jean Ingénieur · Groupe 5 · ISI3195</p>
+    </footer>
+
+</body>
+</html>
