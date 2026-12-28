@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>LE JEU DE NIM - BASE TEMPLATE</title>
+            <link rel="stylesheet" href="/css/base.css">
+            <link rel="stylesheet" href="/css/navBar.css">
+            <script type="module" src="/js/ui/pdfviewerview.js"></script>
+        </head>
+        <body>
+            <nav id="nav_bar">
+                <div id="nav_inner">
+                    <a href="#" id="nav_logo">
+                        <img src="assets/logoJeuDeNim.jpeg" alt="" id="le_jeu_de_nim_logo">
+                    </a>
+                    <ul id="nav_links">
+                        <li><a href="home.html" class="active">ACCUEIL</a></li>
+                        <li><a href="tournament.html">TOURNOIS</a></li>
+                        <li><a href="stats.html">STATS</a></li>
+                        <li><a href="replays.html">REPLAYS</a></li>
+                        <li><a href="community.html">COMMUNAUTE</a></li>
+                        <li><a href="doc.html">DOCS PDF</a></li>
+                        <li><a href="credits.html">CREDITS</a></li>
+                    </ul>
+                    <ul id="nav_right">
+                        <li id="p2p_status"></li> <!-- Content will be generated directly from javascript it will be of the form "P2P Status: Online . 3,420 Players(represents players connected in the P2P network)"-->
+                        <li id="player_info"></li> <!-- content will be generated in the form "profil picture  player name and points as ELO: 1420" -->
+                    </ul>
+                </div>
+            </nav>
+
+            <main>
+                
+                   <aside aria-label="Documents disponibles">
+                    <h2>Documents disponibles (PDF.js)</h2>
+
+                    <section aria-labelledby="biblio-title">
+                    <h3 id="biblio-title">Bibliothèque de documents</h3>
+                   <p>Règlements, guides et fiches académiques</p>
+
+                  <form role="search" aria-label="Rechercher un document">
+                     <label for="doc-search">Rechercher un document</label>
+                      <input id="doc-search" type="search" placeholder="Rechercher un document...">
+                 </form>
+
+        <!-- 1. LISTE DES PDF DU PROJET (via les attributs data-pdf) -->
+        <ul id="doc-list" role="listbox" aria-label="Liste des documents PDF">
+          <li role="option" aria-selected="true">
+            <button
+              type="button"
+              data-pdf="docs/Regles_Officielles_Jeu_de_Nim.pdf"
+              data-filename="Règles_Officielles_Jeu_de_Nim.pdf"
+              data-viewer-label="Règles officielles"
+              data-pages="4"
+            >
+              <span>Règles Officielles du Jeu de Nim</span>
+              <span>Document principal · 4 Pages · PDF</span>
+              <span>Actif · Version 2026-2027</span>
+            </button>
+          </li>
+          <li role="option" aria-selected="false">
+            <button
+              type="button"
+              data-pdf="assets/docs/Guide_Mode_Arcade_Cories.pdf"
+              data-filename="Guide_Mode_Arcade_Cories.pdf"
+              data-viewer-label="Guide Arcade & Cories"
+              data-pages="1"
+            >
+              <span>Guide du Mode Arcade & Cories</span>
+              <span>Mécaniques économiques · 1 Page
+                 · PDF</span>
+            </button>
+          </li>
+          <li role="option" aria-selected="false">
+            <button
+              type="button"
+              data-pdf="assets/docs/CAHIER DE CHARGES TECHNIQUES JEU DE NIM.pdf"
+              data-filename="Cahier_des_Charges_Techniques.pdf"
+              data-viewer-label="Cahier des charges techniques"
+              data-pages="24"
+            >
+              <span>Cahier des Charges Techniques</span>
+              <span>Architecture & Conception · 24 Pages · PDF</span>
+            </button>
+          </li>
+          <li role="option" aria-selected="false">
+            <button
+              type="button"
+              data-pdf="assets/docs/Fiche_Pedagogique_ISI3195.pdf"
+              data-filename="Fiche_Pedagogique_ISI3195.pdf"
+              data-viewer-label="Fiche pédagogique ISI3195"
+              data-pages="4"
+            >
+              <span>Fiche Pédagogique ISI3195</span>
+              <span>Saint Jean Ingénieur · 4 Pages · PDF</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- 2. IMPORTATION D'UN PDF LOCAL PAR L'UTILISATEUR -->
+        <div>
+          <label for="local-pdf-input">Importer un PDF local (.pdf)</label>
+          <input id="local-pdf-input" type="file" accept="application/pdf,.pdf">
+        </div>
+      </section>
+    </aside>
+
+    <section aria-labelledby="viewer-title">
+      <h1 id="viewer-title">
+        Visionneuse PDF.js — <span id="viewer-subtitle">Règles officielles</span>
+      </h1>
+
+      <div>
+        <div>
+          <span id="current-doc-name">Règles_Officielles_Jeu_de_Nim.pdf</span>
+          <div>
+            <a id="download-pdf-link" href="assets/docs/Regles_Officielles_Jeu_de_Nim.pdf" download>Télécharger (PDF)</a>
+            <button type="button" id="print-pdf-btn">Imprimer</button>
+          </div>
+        </div>
+
+        <div role="toolbar" aria-label="Contrôles de lecture PDF">
+          <button type="button" id="prev-page-btn">Page précédente</button>
+          <span id="page-indicator">Page 1 / 4</span>
+          <button type="button" id="next-page-btn">Page suivante</button>
+
+          <div>
+            <span>Zoom: <span id="zoom-label">100%</span></span>
+            <button type="button" id="zoom-out-btn" aria-label="Zoom arrière">-</button>
+            <button type="button" id="zoom-in-btn" aria-label="Zoom avant">+</button>
+            <button type="button" id="fit-width-btn">Ajuster à la largeur</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pdf-viewport" aria-label="Contenu du document PDF">
+        <canvas id="pdf-canvas" aria-label="Rendu de la page PDF"></canvas>
+
+        
+        </div>
+      </section>
+    </main>
+            
+    <footer class="footer">
+
+    </footer>
+  </body>
+</html>
+
+
+
+
+
+<!-- TEMPLATE BY GROUP 5 - SAINT JEAN INGENIEUR - INGE 3 ISI ANGLO - 2026/2027 -->
