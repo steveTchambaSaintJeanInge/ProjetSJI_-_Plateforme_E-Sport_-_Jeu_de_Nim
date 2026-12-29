@@ -1,0 +1,345 @@
+/*MAIN AUTH LAYOUT*/
+main[data-active-view="auth"]
+{
+    max-width: 1200px;
+    height: calc(100vh - 85px);
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main section#auth_card
+{
+    width: 100%;
+    max-height: 100%;
+    border: 2px solid #29d8ff;
+    border-radius: 18px;
+    background-color: rgba(101, 159, 203, 0.084);
+    box-shadow: 0 0 22px rgba(0, 195, 255, 0.25);
+    padding: 14px 28px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/*HEADER*/
+main section#auth_card #auth_header
+{
+    position: relative;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+main section#auth_card #auth_header h1
+{
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+}
+
+main section#auth_card #auth_header p
+{
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+}
+
+main section#auth_card #auth_header [data_auth_session]
+{
+    margin-top: 2px;
+    color: #29d8ff;
+    font-size: 11px;
+}
+
+main section#auth_card #auth_header #auth_logout_button
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 128, 128, 0.6);
+    border-radius: 8px;
+    background-color: rgba(143, 45, 45, 0.45);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+main section#auth_card #auth_header #auth_logout_button:disabled
+{
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/*TWO COLUMNS GRID*/
+main section#auth_card #auth_grid
+{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+@media(max-width: 900px)
+{
+    main section#auth_card #auth_grid
+    {
+        grid-template-columns: 1fr;
+    }
+
+    main section#auth_card #auth_grid #auth_divider
+    {
+        flex-direction: row;
+    }
+}
+
+/*COLUMN HEADS*/
+main section#auth_card #auth_left_head h2,
+main section#auth_card #auth_right_head h2
+{
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+main section#auth_card #auth_left_head p,
+main section#auth_card #auth_right_head p
+{
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 10px;
+}
+
+/*QUICK SELECTOR*/
+main section#auth_card #auth_quick_selector h3,
+main section#auth_card #auth_manual_login h3
+{
+    font-size: 12px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+main section#auth_card [data_auth_quick_list]
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    max-height: 76px;
+    overflow-y: auto;
+}
+
+main section#auth_card [data_auth_quick_list] button
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid #26344d;
+    border-radius: 8px;
+    background-color: rgba(101, 159, 203, 0.14);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+main section#auth_card [data_auth_quick_list] button:hover
+{
+    border-color: #29d8ff;
+    background-color: rgba(41, 216, 255, 0.16);
+}
+
+/*DIVIDER*/
+main section#auth_card #auth_divider
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+main section#auth_card #auth_divider #auth_divider_line_top,
+main section#auth_card #auth_divider #auth_divider_line_bottom
+{
+    flex: 1;
+    width: 1px;
+    background-color: #26344d;
+}
+
+main section#auth_card #auth_divider #auth_divider_badge
+{
+    padding: 4px 8px;
+    border: 1px solid #26344d;
+    border-radius: 8px;
+    background-color: #0a1220;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/*FORMS & INPUTS*/
+main section#auth_card .auth_field_group
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+main section#auth_card .form_label
+{
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+main section#auth_card .form_control
+{
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #26344d;
+    border-radius: 7px;
+    background-color: #0a1220;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+main section#auth_card .form_control:focus
+{
+    outline: none;
+    border-color: #29d8ff;
+}
+
+main section#auth_card .form_check
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/*AVATARS*/
+main section#auth_card #auth_avatar_section
+{
+    margin-bottom: 8px;
+}
+
+main section#auth_card #auth_avatar_upload_row
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+main section#auth_card #auth_avatar_upload_row img
+{
+    width: 34px;
+    height: 34px;
+    border: 2px solid #29d8ff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+main section#auth_card [data_auth_avatars]
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+main section#auth_card [data_auth_avatars] img
+{
+    width: 32px;
+    height: 32px;
+    border: 2px solid #26344d;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+main section#auth_card [data_auth_avatars] img:hover
+{
+    border-color: #29d8ff;
+}
+
+/*INFO NOTE & BUTTONS*/
+main section#auth_card #auth_info_note
+{
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: #29d8ff;
+}
+
+main section#auth_card #auth_login_submit
+{
+    width: 100%;
+    height: 36px;
+    border: 2px solid #29d8ff;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    background:
+        linear-gradient(
+            90deg,
+            #09325c 0%,
+            #0c6b73 42%,
+            #084f78 72%,
+            #072b63 100%
+        );
+    box-shadow: 0 0 12px rgba(0, 195, 255, 0.35);
+}
+
+main section#auth_card #auth_register_submit
+{
+    width: 100%;
+    height: 36px;
+    border: 2px solid #ff9a52;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    background:
+        linear-gradient(
+            90deg,
+            #c84b20 0%,
+            #e0622d 50%,
+            #a83c17 100%
+        );
+}
+
+main section#auth_card #auth_session_hint
+{
+    margin-top: 6px;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/*FEEDBACK & FOOTER*/
+main section#auth_card #auth_feedback_container
+{
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11px;
+}
+
+main section#auth_card #auth_footer
+{
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #26344d;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.55);
+}

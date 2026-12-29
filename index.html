@@ -4,8 +4,47 @@
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>LE JEU DE NIM - INDEXE</title>
+            <link rel="stylesheet" href="css/base.css">
+            <link rel="stylesheet" href="css/navBar.css">
+            <link rel="stylesheet" href="css/home.css">
+            <link rel="stylesheet" href="css/home_extension.css">
+            <link rel="stylesheet" href="css/authPage.css">
         </head>
         <body>
-            
+            <nav id="nav_bar">
+                <div id="nav_inner">
+                    <a href="#" id="nav_logo">
+                        <img src="assets/logoJeuDeNim.jpeg" alt="" id="le_jeu_de_nim_logo">
+                    </a>
+                    <ul id="nav_links">
+                        <li><a href="#home" class="active" data-view="home">ACCUEIL</a></li>
+                        <li><a href="#tournament" data-view="tournament">TOURNOIS</a></li>
+                        <li><a href="#stats" data-view="stats">STATS</a></li>
+                        <li><a href="#replays" data-view="replays">REPLAYS</a></li>
+                        <li><a href="#community" data-view="community">COMMUNAUTE</a></li>
+                        <li><a href="#pdfDocs" data-view="pdfDocs">DOCS PDF</a></li>
+                        <li><a href="#credits" data-view="credits">CREDITS</a></li>
+                    </ul>
+                    <ul id="nav_right">
+                        <li id="p2p_status"></li> <!-- Content will be generated directly from javascript it will be of the form "P2P Status: Online . 3,420 Players(represents players connected in the P2P network)"-->
+                        <li id="player_info"></li> <!-- content will be generated in the form "profil picture  player name and points as ELO: 1420" -->
+                    </ul>
+                </div>
+            </nav>
+
+            <main>
+                
+            </main>
+            <footer class="footer">
+
+            </footer>
+            <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+            <script type="module" src="js/app.js"></script>
         </body>
     </html>
+
+
+
+
+
+<!-- TEMPLATE BY GROUP 5 - SAINT JEAN INGENIEUR - INGE 3 ISI ANGLO - 2026/2027 -->

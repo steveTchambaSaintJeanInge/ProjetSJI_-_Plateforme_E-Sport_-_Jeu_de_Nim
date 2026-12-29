@@ -1,0 +1,494 @@
+/*MAIN LAYOUT*/
+main
+{
+    max-width: 1400px;
+    /* margin: auto; */
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* gap: 20px; */
+}
+
+@media(max-width: 900px)
+{
+    main
+    {
+        grid-template-columns: 1fr;
+    }
+
+    #nav_bar #nav_inner #nav_links
+    {
+        display: none;
+    }
+}
+
+main section #mainImage
+{
+    display: grid;
+    /* grid-template-columns: 1fr 1fr; */
+    align-items: center;
+    /* gap: 20px; */
+}
+
+@media(max-width: 600px)
+{
+    main section #mainImage
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+main section #mainImage div img
+{
+    width: 650px;
+    max-height: 650px;
+    margin-top: -50px;
+}
+
+/* main section #mainImage div #title_home
+{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(42px, 6vw, 84px);
+    line-height: .85;
+}
+
+main section #mainImage div #title_home button
+{
+    color: #2b6cff;
+}
+
+main section #mainImage div #title_home button#fire
+{
+    color: #ff7a00;
+} */
+
+/*Grid 2*/
+main section #grid_2
+{
+    margin-left: 22px;
+    width: 800px;
+    margin-top: -115px;
+    display: flex; /*to allign children in a row (from left to right) by default*/
+    align-items: flex-end; /*pushes children to the bottom of the parent*/
+    justify-content: flex-start; /*keeps the group on the left (by default)*/
+    gap: 16px; /*Add spacing between children*/
+
+    /*to have a bottom to align to, we must define the height*/
+    height: 300px;
+}
+
+main section #grid_2 .card
+{
+    height: 200px;
+    border: 2px solid #26344d;
+    border-radius: 20px;
+    background-color: rgba(101, 159, 203, 0.084);
+}
+
+main section #grid_2 .card .card_head
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px 8px;
+}
+
+main section #grid_2 .card .card_head_text
+{
+    min-width: 0;
+}
+
+main section #grid_2 .card .card_head h3
+{
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+main section #grid_2 .card .card_head p
+{
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+main section #grid_2 .card .card_head > button
+{
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #26344d;
+    border-radius: 6px;
+    background: rgba(101, 159, 203, 0.14);
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+}
+
+main section #grid_2 .card .card_head > button:hover,
+main section #grid_2 .card .card_head > button:focus-visible
+{
+    border-color: #29d8ff;
+    outline: none;
+}
+
+main section #grid_2 .card .lobby_list
+{
+    border: 2px solid #26344d;
+    border-radius: 14px;
+    margin-left: 6px;
+    margin-right: 6px;
+    max-height: 125px;
+    overflow-y: auto;
+    padding: 4px 8px;
+    list-style: none;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* ::-webkit-scrollbar-track {
+  background: #26344d;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0a1220;
+  border-radius: 20px;
+} */
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+  border-radius: 20px;
+}
+
+main section #grid_2 .card .lobby_list .lobby_list_element
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+main section #grid_2 .card .lobby_list .lobby_list_element:last-child
+{
+    border-bottom: 0;
+}
+
+main section #grid_2 .card .lobby_list .lobby_list_element_left
+{
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+main section #grid_2 .card .lobby_list .room_name,
+main section #grid_2 .card .lobby_list .match_name
+{
+    overflow: hidden;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+main section #grid_2 .card .lobby_list .room_host_and_players_present,
+main section #grid_2 .card .lobby_list .versus_and_number_of_spectators
+{
+    overflow: hidden;
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+main section #grid_2 .card .lobby_list .lobby_list_element .lobby_list_element_right
+{
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+
+main section #grid_2 .card .lobby_list .ping_status
+{
+    flex: 0 0 auto;
+}
+
+main section #grid_2 .card .lobby_list .join_room_button,
+main section #grid_2 .card .lobby_list .observe_match_button
+{
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 7px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+main section #grid_2 .card .lobby_list .join_room_button
+{
+    border-color: rgba(93, 220, 145, 0.5);
+    background: rgba(23, 117, 61, 0.72);
+}
+
+main section #grid_2 .card .lobby_list .observe_match_button
+{
+    border-color: rgba(255, 128, 128, 0.5);
+    background: rgba(143, 45, 45, 0.72);
+}
+
+main section #grid_2 .card .lobby_list .join_room_button:hover,
+main section #grid_2 .card .lobby_list .join_room_button:focus-visible
+{
+    background: rgba(32, 151, 78, 0.9);
+}
+
+main section #grid_2 .card .lobby_list .observe_match_button:hover,
+main section #grid_2 .card .lobby_list .observe_match_button:focus-visible
+{
+    background: rgba(177, 57, 57, 0.9);
+}
+
+main section #grid_2 .card .lobby_list .join_room_button:focus-visible,
+main section #grid_2 .card .lobby_list .observe_match_button:focus-visible
+{
+    outline: 2px solid #29d8ff;
+    outline-offset: 2px;
+}
+
+main section #grid_2 .card .lobby_green
+{
+    background-color: rgba(35, 102, 58, 0.384);
+}
+
+main section #grid_2 .card .lobby_red
+{
+    background-color: rgba(102, 35, 35, 0.384);
+}
+
+main section #grid_right
+{
+    position: absolute;
+    top: 106px;
+    right: 25px;
+    text-align: center;
+    gap: 20px;
+}
+
+main section #grid_right #quick_access_buttons
+{
+    gap: 16px;
+    height: 330px;
+    width: 400px;
+    border: 2px solid #26344d;
+    border-radius: 20px;
+    margin-top: -10px;
+    background-color: rgba(101, 159, 203, 0.084);
+}
+
+main section #grid_right #quick_access_buttons #creer_un_salon
+{
+    margin-top: 15px;
+    width: 360px;
+    height: 70px;
+    border-radius: 10px;
+    gap: 2px;
+    padding: 12px 28px;
+    border: 2px solid #29d8ff;
+    cursor: pointer;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-transform: uppercase;
+
+    background:
+        radial-gradient(rgba(120, 240, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(
+            90deg,
+            #09325c 0%,
+            #0c6b73 42%,
+            #084f78 72%,
+            #072b63 100%
+        );
+        background-size: 8px 8px, 100% 100%;
+
+        box-shadow: 
+            inset 0 0 0 1px rgba(160, 248, 255, 0.45),
+            inset 0 0 0 16px rgba(0, 212, 255, 0.22),
+            0 0 12px rgba(0, 195, 255, 0.45);
+
+        transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+main section #grid_right #quick_access_buttons #join_room_form
+{
+    margin-top: 15px;
+    border: 2px solid #26344d;
+    width: 360px;
+    height: 100px;
+    border-radius: 20px;
+    margin-left: 18px;
+    align-content: center;
+    background-color: rgba(101, 159, 203, 0.139);
+}
+
+main section #grid_right #quick_access_buttons #join_room_form input
+{
+    background-color: #0a1220;
+    border-color: #26344d;
+    border-radius: 6px;
+    height: 24px;
+    width: 200px;
+    color: gray;
+}
+
+main section #grid_right #quick_access_buttons #join_room_form button
+{
+    border-radius: 8px;
+    background: linear-gradient(
+            90deg,
+            #09325c 0%,
+            #0c6b73 42%,
+            #084f78 72%,
+            #072b63 100%
+        );
+    border-color: #0c6b73;
+    height: 30px;
+    color: white;
+    
+}
+
+main section #grid_right #quick_access_buttons #join_room_form input, main section #grid_right #quick_access_buttons #join_room_form button
+{
+    margin-top: 15px;
+}
+
+main section #grid_right #quick_access_buttons #creer_rejoindre_un_tournoi
+{
+    margin-top: 15px;
+    border-radius: 8px;
+    height: 50px;
+    width: 360px;
+    color: white;
+    background-color: transparent;
+    border-color: #26344d;
+    background-color: rgba(101, 159, 203, 0.139);
+}
+
+main section #grid_right #quick_access_buttons #mini_buttons
+{
+    margin-top: 10px;
+    margin-left: 16px;
+    width: 360px;
+    height: 40px;
+    border: 2px solid #26344d;
+    border-radius: 8px;
+    background-color: rgba(101, 159, 203, 0.139);
+    /* box-shadow: #0a1220; */
+}
+
+main section #grid_right #quick_access_buttons #mini_buttons button
+{
+    margin-right: 10px;
+    margin-top: 4px;
+    height: 28px;
+    background: linear-gradient(
+            90deg,
+            #09325c 0%,
+            #0c6b73 42%,
+            #084f78 72%,
+            #072b63 100%
+        );
+    border-radius: 4px;
+    border-color: transparent;
+    color: white;
+}
+
+main section #grid_right #quick_access_buttons #mini_buttons #pdf
+{
+    margin-right: -3px;
+}
+
+main section #grid_right #arcade_mode
+{
+    margin-top: 10px;
+    gap: 16px;
+    height: 140px;
+    width: 400px;
+    border: 2px solid #26344d;
+    border-radius: 20px;
+    background-color: rgba(101, 159, 203, 0.084);
+}
+
+main section #grid_right #arcade_mode h3
+{
+    margin-top: 10px;
+}
+
+main section #gridright #arcade_mode #lancer_arcade
+{
+    color: white;
+    background: linear-gradient(
+            90deg,
+            #09325c 0%,
+            #0c6b73 42%,
+            #084f78 72%,
+            #072b63 100%
+        );
+}
+
+body .homePopUpContainer
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensure it's on top of other elements */
+}
+
+body #home_popUp_container_1 #arcade_popUp_inner
+{
+    background-color: rgba(101, 159, 203, 0.605);
+    border: 2px solid #26344d;
+    border-radius: 20px;
+    padding: 20px;
+    width: 400px;
+    height: 300px;
+    text-align: center;
+}
+
+body #home_popUp_container_1 #arcade_popUp_inner #arcade_mode_popUp_clossing_button
+{
+    background-color: rgba(255, 0, 0, 0.397);
+    padding: 10px;
+    border: 2px solid #26344d;
+    border-radius: 20px;
+    margin-left: 340px;
+    margin-top: -10px;
+    cursor: pointer;
+}
+
+body #home_popUp_container_1 #arcade_popUp_inner #arcade_mode_popUp_clossing_button:hover
+{
+    background-color: rgb(255, 0, 0);
+    color: white;
+}

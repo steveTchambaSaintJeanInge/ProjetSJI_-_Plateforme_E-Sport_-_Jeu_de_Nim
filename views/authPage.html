@@ -1,0 +1,110 @@
+
+                <section id="auth_card" class="container py_4" data_view="auth">
+                    <div id="auth_header">
+                        <div id="auth_header_text">
+                            <h1>ACCES COMPTE & PROFIL JOUEUR</h1>
+                            <p> Le Jeu De Nim - Plateforme E-Sport Peer to Peer</p>
+                            <div class="small text_muted" data_auth_session>No active session</div>
+                        </div>
+                        <button type="button" id="auth_logout_button" class="btn btn_outline_danger btn_sm" data_auth_logout disabled>
+                            Déconnexion
+                        </button>
+                    </div>
+
+                    <div id="auth_grid">
+                        <!-- Colonne Gauche : Profils rapides & Connexion -->
+                        <div id="auth_left_col">
+                            <div id="auth_left_head">
+                                <h2>CONNEXION (Profils enregistrés)</h2>
+                                <p>Choisissez un compte existant ou saisissez vos identifiants</p>
+                            </div>
+
+                            <div id="auth_quick_selector">
+                                <h3>Comptes Quick Selector (profils depuis localStorage) :</h3>
+                                <div class="list_group" data_auth_quick_list>
+                                    <!-- Généré dynamiquement depuis JS -->
+                                </div>
+                            </div>
+
+                            <div id="auth_manual_login">
+                                <h3>Ou saisir manuellement :</h3>
+                                <form data_auth_login_form>
+                                    <div class="auth_field_group">
+                                        <label class="form_label" for="loginName">Nom d'utilisateur / Pseudo</label>
+                                        <input id="loginName" type="text" class="form_control" placeholder="Ex: TchambaMSK" data_auth_login_name required>
+                                    </div>
+                                    <div class="auth_field_group">
+                                        <label class="form_label" for="loginPin">Code PIN / Mot de passe (4 chiffres)</label>
+                                        <input id="loginPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" class="form_control" placeholder="••••" data_auth_login_pin required>
+                                    </div>
+                                    <div class="form_check">
+                                        <input id="loginRemember" type="checkbox" class="form_check_input" data_auth_login_remember checked>
+                                        <label class="form_check_label" for="loginRemember">Se souvenir de moi sur cet appareil (document.cookie)</label>
+                                    </div>
+                                    <button type="submit" id="auth_login_submit" class="btn btn_primary w_100">
+                                        SE CONNECTER A LA SESSION
+                                    </button>
+                                </form>
+                                <p id="auth_session_hint">Session active : localStorage.nim_p2p_active_player</p>
+                            </div>
+                        </div>
+
+                        <!-- Séparateur Central -->
+                        <div id="auth_divider">
+                            <span id="auth_divider_line_top"></span>
+                            <span id="auth_divider_badge">OU</span>
+                            <span id="auth_divider_line_bottom"></span>
+                        </div>
+
+                        <!-- Colonne Droite : Inscription -->
+                        <div id="auth_right_col">
+                            <div id="auth_right_head">
+                                <h2>CREER UN COMPTE JOUEUR</h2>
+                                <p>Nouveau joueur ? Créez votre profil local (1200 pts initiaux)</p>
+                            </div>
+
+                            <form data_auth_register_form>
+                                <div class="auth_field_group">
+                                    <label class="form_label" for="regName">Nom d'utilisateur unique (ex: Steve_K)</label>
+                                    <input id="regName" type="text" class="form_control" placeholder="Entrez votre pseudo..." data_auth_register_name required>
+                                </div>
+                                <div class="auth_field_group">
+                                    <label class="form_label" for="regDisplay">Nom complet à afficher</label>
+                                    <input id="regDisplay" type="text" class="form_control" placeholder="Ex: Steve Karell" data_auth_register_display>
+                                </div>
+                                <div class="auth_field_group">
+                                    <label class="form_label" for="regPin">Code PIN de sécurité (4 chiffres)</label>
+                                    <input id="regPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" class="form_control" placeholder="Ex: 1234" data_auth_register_pin required>
+                                </div>
+
+                                <div id="auth_avatar_section">
+                                    <label class="form_label">Choisir un avatar</label>
+                                    <div id="auth_avatar_upload_row">
+                                        <img src="../assets/avatars/falcon.png" alt="Aperçu avatar" width="48" height="48" class="rounded_circle object_fit_cover" data_auth_avatar_preview>
+                                        <input type="file" accept="image/*" class="form_control form_control_sm" data_auth_avatar_file>
+                                    </div>
+                                    <div class="d_flex flex_wrap gap_1" data_auth_avatars>
+                                        <!-- Généré dynamiquement depuis JS -->
+                                    </div>
+                                </div>
+
+                                <div id="auth_info_note">
+                                    Score de départ : 1200 pts
+                                </div>
+
+                                <div class="form_check">
+                                    <input id="regRemember" type="checkbox" class="form_check_input" data_auth_register_remember checked>
+                                    <label class="form_check_label" for="regRemember">Rester connecté</label>
+                                </div>
+
+                                <button type="submit" id="auth_register_submit" class="btn btn_success w_100">
+                                    CREER LE COMPTE & JOUER
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="auth_feedback_container" data_auth_feedback></div>
+                </section>
+
+<!-- TEMPLATE BY GROUP 5 - SAINT JEAN INGENIEUR - INGE 3 ISI ANGLO - 2026/2027 -->

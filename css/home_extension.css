@@ -1,0 +1,274 @@
+/* This is an extension of the home.css file to avoid having too many styles defined in the main file */
+body #home_popUp_container_2 #popUp_salon_inner
+{
+    width: 95%;
+    height: 84%;
+    padding: 20px;
+    gap: 20px;
+    background-color: rgba(160, 249, 255, 0.281);
+    border: 1px solid rgba(101, 159, 203, 0.605);
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+
+    align-items: stretch;
+    box-sizing: border-box;
+    display: flex;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left
+{
+    flex: 1; /*takes 1/3 of the widht*/
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right
+{
+    flex: 2; /*takes 2/3*/
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left,
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right
+{
+    padding: 20px;
+    background-color: rgba(14, 51, 66, 0.525);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    /* Outer drop shadow + subtle top inner highlight */
+    box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left p
+{
+    padding-left: 10px;
+    font-size: small;
+    max-width: 200px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left h4
+{
+    text-align: right;
+    padding-right: 10px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left .commandes_element
+{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-items: center;
+    /* padding: 12px 14px; */
+    height: 75px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left #shortKey_modification
+{
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    margin-top: 10px;
+    padding: 2px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_left #shortKey_modification:hover
+{
+    background-color: #26344d;  
+    cursor: pointer;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #invitation_code_container
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    margin: 16px 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    min-width: 0;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #invitation_code_container p
+{
+    margin: 0;
+    margin-right: auto;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #invitation_code_container #invitation_code 
+{
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+    width: 180px;
+    height: 28px;
+    background-color: #1d283b9a;
+    min-width: 0;
+    flex: 1;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #invitation_code_container button
+{
+    color: white;
+    background-color: transparent;
+    border: none;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #invitation_code_container button:hover
+{
+    color: #26344d;
+    cursor: pointer;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form > span 
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form > span p 
+{
+    margin: 0;
+    width: 250px; /* Fixed label width aligns all option buttons vertically */
+    flex-shrink: 0;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form > span input[type="button"] 
+{
+    flex: 1;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #room_participants 
+{
+    padding: 14px 16px;
+    margin: 8px 0;
+    margin-top: -10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    height: 80px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #room_participants p
+{
+    margin: 0 0 8px 0;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form 
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form > span,
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #room_participants 
+{
+    width: 100%;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right input[type="submit"],
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #salon_popUp_reset_button 
+{
+    flex: 1;
+    padding: 4px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #salon_popUp_reset_button 
+{
+    background-color: rgba(202, 29, 29, 0.514);
+    color: white;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right form #salon_popUp_reset_button:hover
+{
+    background-color: red;
+    color: black;
+}
+
+body #home_popUp_container_2 #popUp_salon_inner #salon_popUp_inner_right #salon_creation_message {
+    margin-top: 50px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body #home_popUp_container_2
+#popUp_salon_inner
+#salon_popUp_inner_right
+#invitation_code_container
+#invitation_code
+{
+    width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body #home_popUp_container_2
+#popUp_salon_inner
+#salon_popUp_inner_right
+form > span[data-setting-group]
+input[data-setting-option].is-selected
+{
+    background-color: #176783;
+    border-color: #9ce8f0;
+    color: white;
+    box-shadow: 0 0 0 2px rgba(156, 232, 240, 0.35);
+}
+
+body #home_popUp_container_2
+#popUp_salon_inner
+#salon_popUp_inner_right
+form > span.salon_random_rule strong
+{
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid rgba(156, 232, 240, 0.45);
+    border-radius: 6px;
+    background: rgba(23, 103, 131, 0.3);
+    color: #e5faff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+body #home_popUp_container_2
+#popUp_salon_inner
+#salon_popUp_inner_right
+#salon_settings_summary
+{
+    margin: 10px 0;
+    padding: 9px 12px;
+    border: 1px solid rgba(156, 232, 240, 0.4);
+    border-radius: 8px;
+    background: rgba(23, 103, 131, 0.22);
+    color: #e5faff;
+    font-weight: 600;
+    line-height: 1.5;
+}
