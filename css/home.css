@@ -373,6 +373,29 @@ main section #grid_right #quick_access_buttons #join_room_form input, main secti
     margin-top: 15px;
 }
 
+body #join_room_message.is-popup
+{
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    z-index: 10000;
+    max-width: min(90vw, 480px);
+    margin: 0;
+    padding: 12px 18px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(41, 216, 255, 0.7);
+    border-radius: 10px;
+    background: rgba(10, 18, 32, 0.96);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: #fff;
+    text-align: center;
+}
+
+body #join_room_message.is-popup:empty
+{
+    display: none;
+}
+
 main section #grid_right #quick_access_buttons #creer_rejoindre_un_tournoi
 {
     margin-top: 15px;

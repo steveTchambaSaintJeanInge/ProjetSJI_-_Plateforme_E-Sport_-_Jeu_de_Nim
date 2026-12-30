@@ -8,6 +8,7 @@ export class JoinSalonView {
         this.messageElement = null;
         this.invitation = null;
         this.connection = null;
+        this.messageTimeout = null;
         this._bound = false;
     }
 
@@ -53,7 +54,7 @@ export class JoinSalonView {
         try {
             invitationUrl = new URL(this.invitationInput.value.trim());
         } catch (error) {
-            this._showMessage("Collez un lien d’invitation valide.");
+            this._showPopupMessage("Collez un lien d’invitation valide.");
             return;
         }
 
@@ -136,6 +137,23 @@ export class JoinSalonView {
     }
 
     _showMessage(message) {
+        if (this.messageTimeout !== null) {
+            window.clearTimeout(this.messageTimeout);
+            this.messageTimeout = null;
+        }
+
+        this.messageElement.classList.remove("is-popup");
         this.messageElement.textContent = message;
+    }
+
+    _showPopupMessage(message) {
+        this._showMessage(message);
+        this.messageElement.classList.add("is-popup");
+
+        this.messageTimeout = window.setTimeout(() => {
+            this.messageElement.textContent = "";
+            this.messageElement.classList.remove("is-popup");
+            this.messageTimeout = null;
+        }, 3000);
     }
 }
