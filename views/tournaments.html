@@ -1,0 +1,177 @@
+<section class="tournaments-page" aria-labelledby="tournaments-title">
+  <header class="tournaments-header">
+    <div>
+      <p class="tournaments-kicker">LE JEU DE NIM · ESPACE COMPÉTITIF</p>
+      <h1 id="tournaments-title">Tournois personnalisés</h1>
+    </div>
+    <div class="tournament-player-badge" id="tournament-player-badge">Joueur connecté</div>
+  </header>
+
+  <div class="tournament-layout row g-3">
+    <div class="col-12 col-lg-5 tournament-actions-column">
+      <section class="tournament-card tournament-create-card" aria-labelledby="create-tournament-title">
+        <div class="tournament-card-heading">
+          <div>
+            <h2 id="create-tournament-title">Créer un tournoi</h2>
+            <p>Configurez les règles et invitez vos joueurs par PeerJS.</p>
+          </div>
+          <span class="tournament-host-status" id="tournament-peer-status">P2P hors ligne</span>
+        </div>
+
+        <form id="tournament-create-form" class="tournament-form-grid">
+          <label class="tournament-field tournament-field-wide">
+            <span>Nom du tournoi</span>
+            <input name="name" maxlength="50" required placeholder="Coupe Saint Jean — Hiver 2026">
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Format</span>
+            <select name="format" id="tournament-format">
+              <option value="single-elimination">Élimination directe</option>
+              <option value="round-robin">Round-robin</option>
+            </select>
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Nombre maximal de joueurs</span>
+            <select name="maxPlayers" id="tournament-max-players"></select>
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Accès</span>
+            <select name="visibility" id="tournament-visibility">
+              <option value="public">Public avec invitation</option>
+              <option value="protected">Protégé par PIN</option>
+            </select>
+          </label>
+
+          <label class="tournament-field tournament-field-wide">
+            <span>Tas initiaux (séparés par des virgules)</span>
+            <input name="heaps" value="1,3,5,7" required placeholder="21 ou 1,3,5,7">
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Retrait maximum par tour</span>
+            <input name="maxTake" type="number" min="1" value="3" required>
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Règle de victoire</span>
+            <select name="rule">
+              <option value="normal">Normal — prendre le dernier gagne</option>
+              <option value="misere">Misère — prendre le dernier fait perdre</option>
+            </select>
+          </label>
+
+          <label class="tournament-field tournament-field-compact">
+            <span>Temps par tour</span>
+            <select name="timeControl">
+              <option value="0">Sans limite</option>
+              <option value="15" selected>15 secondes</option>
+              <option value="30">30 secondes</option>
+              <option value="60">60 secondes</option>
+            </select>
+          </label>
+
+          <label class="tournament-field tournament-field-wide tournament-pin-field" id="tournament-pin-field" hidden>
+            <span>PIN d'accès (4 chiffres)</span>
+            <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password">
+          </label>
+
+          <div class="tournament-options tournament-field-wide">
+            <label><input name="allowSimultaneousMatches" type="checkbox"> Matchs simultanés par tour</label>
+            <label><input name="allowSpectators" type="checkbox" checked> Autoriser les spectateurs</label>
+            <label><input name="organizerOnly" type="checkbox"> Organisateur uniquement (ne joue pas)</label>
+          </div>
+
+          <p class="tournament-form-message tournament-field-wide" id="tournament-create-message" role="status" aria-live="polite"></p>
+          <button class="tournament-button primary tournament-field-wide" type="submit" id="tournament-create-button">
+            Créer le tournoi
+          </button>
+        </form>
+      </section>
+
+      <section class="tournament-card tournament-join-card" aria-labelledby="join-tournament-title">
+        <div class="tournament-card-heading">
+          <div>
+            <h2 id="join-tournament-title">Rejoindre un tournoi</h2>
+            <p>Ouvrez le lien d'invitation ou entrez le code et l'ID PeerJS de l'hôte.</p>
+          </div>
+        </div>
+        <form id="tournament-join-form" class="tournament-join-form">
+          <label class="tournament-field">
+            <span>Code ou lien d'invitation</span>
+            <input name="code" id="tournament-join-code" required placeholder="SJI-4829 ou lien d'invitation">
+          </label>
+          <label class="tournament-field">
+            <span>ID PeerJS de l'hôte</span>
+            <input name="hostPeerId" id="tournament-join-host" required placeholder="Renseigné depuis le lien">
+          </label>
+          <label class="tournament-field" id="tournament-join-pin-field">
+            <span>PIN d'accès (si le tournoi est protégé)</span>
+            <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off">
+          </label>
+          <p class="tournament-form-message" id="tournament-join-message" role="status" aria-live="polite"></p>
+          <button class="tournament-button secondary" type="submit">Rejoindre par PeerJS</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-7 tournament-lobby-column">
+      <section class="tournament-card tournament-empty-state" id="tournament-empty-state">
+        <h2>Votre espace tournoi</h2>
+        <p>Créez un tournoi ou ouvrez un lien d'invitation pour afficher les joueurs, les matchs et le bracket ici.</p>
+      </section>
+
+      <section class="tournament-card tournament-lobby" id="tournament-lobby" hidden aria-labelledby="active-tournament-name">
+        <header class="tournament-lobby-header">
+          <div>
+            <p class="tournaments-kicker" id="active-tournament-status">EN ATTENTE</p>
+            <h2 id="active-tournament-name">Tournoi</h2>
+            <p id="active-tournament-meta"></p>
+          </div>
+          <span class="tournament-capacity" id="tournament-capacity">0 / 0 joueurs</span>
+        </header>
+
+        <section class="tournament-share-panel" aria-label="Invitation au tournoi">
+          <div>
+            <span>Code du tournoi</span>
+            <strong class="tournament-code" id="active-tournament-code">SJI-0000</strong>
+          </div>
+          <button class="tournament-button secondary" type="button" data-tournament-copy-code>Copier le code</button>
+          <button class="tournament-button secondary" type="button" data-tournament-copy-link>Copier le lien</button>
+          <span class="tournament-copy-status" id="tournament-copy-status" role="status" aria-live="polite"></span>
+        </section>
+
+        <div class="tournament-lobby-grid">
+          <section class="tournament-roster-panel">
+            <div class="tournament-section-heading">
+              <h3>Joueurs inscrits</h3>
+              <span id="tournament-roster-count">0 joueur</span>
+            </div>
+            <ul class="tournament-roster" id="tournament-roster"></ul>
+            <p class="tournament-form-message" id="tournament-lobby-message" role="status" aria-live="polite"></p>
+            <button class="tournament-button primary" id="tournament-start-button" type="button" hidden>Lancer le tournoi</button>
+          </section>
+
+          <section class="tournament-bracket-panel">
+            <div class="tournament-section-heading">
+              <h3>Matchs et bracket</h3>
+              <span id="tournament-round-label">En attente du lancement</span>
+            </div>
+            <div class="tournament-bracket" id="tournament-bracket">
+              <p>Le bracket apparaîtra lorsque l'organisateur lancera le tournoi.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tournament-card tournament-history-card" aria-labelledby="tournament-history-title">
+        <div class="tournament-section-heading">
+          <h3 id="tournament-history-title">Tournois enregistrés sur cet appareil</h3>
+        </div>
+        <ul class="tournament-history-list" id="tournament-history-list"></ul>
+      </section>
+    </div>
+  </div>
+</section>

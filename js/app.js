@@ -1,9 +1,11 @@
 import {StorageService} from "./services/StorageService.js";
 import {CookieSessionService} from "./services/CookieSessionService.js"
 import {AuthView} from "./ui/AuthView.js";
-import {JoinSalonView} from "./ui/joinSalonView.js";
+import {JoinSalonView} from "./joinSalonView.js";
 import { ViewLoader } from "./services/ViewLoader.js";
 import { PeerService } from "./services/PeerService.js";
+import { ArenaView } from "./ui/ArenaView.js";
+import { TournamentView } from "./ui/TournamentView.js";
 
 //home popUps
 import { initArcadeMode } from "./arcadeMode.js";
@@ -23,7 +25,11 @@ class NimApp {
         this.viewLoader = null;
         this.peerService = new PeerService();
         this.p2pConnected = false;
+        this.p2pStartupTimer = null;
+        this.p2pStartupTimeout = 5000;
         this.salons = new Map();
+        this.tournamentView = null;
+        this.arenaView = null;
     }
 
     init() {
@@ -36,17 +42,26 @@ class NimApp {
 
         self.peerService.addEventListener("peer:open", function (event) {
             self.p2pConnected = true;
+            self._clearP2PStartupTimer();
             self._renderP2PStatus(true, event.detail.peerId);
         });
 
         self.peerService.addEventListener("peer:disconnected", function () {
             self.p2pConnected = false;
             self._renderP2PStatus(false);
+
+            if (self.auth.getUser() && self.viewLoader.currentView === "home") {
+                self._scheduleP2PStartupFallback();
+            }
         });
 
         self.peerService.addEventListener("peer:close", function () {
             self.p2pConnected = false;
             self._renderP2PStatus(false);
+
+            if (self.auth.getUser() && self.viewLoader.currentView === "home") {
+                self._scheduleP2PStartupFallback();
+            }
         });
 
         self.peerService.addEventListener("peer:error", function (event) {
@@ -65,6 +80,11 @@ class NimApp {
         }
 
         document.addEventListener("view:loaded", function (event) {
+            if (self.arenaView) {
+                self.arenaView.destroy();
+                self.arenaView = null;
+            }
+
             if(event.detail && event.detail.viewName === "auth") {
                 let targetContainer = document;
 
@@ -77,6 +97,12 @@ class NimApp {
             if (event.detail && event.detail.viewName === "home") {
                 initArcadeMode(event.detail.container);
                 new JoinSalonView(self.peerService, self.auth, event.detail.container).init();
+                const tournamentButton = event.detail.container.querySelector("#creer_rejoindre_un_tournoi");
+                if (tournamentButton) {
+                    tournamentButton.addEventListener("click", function () {
+                        self._navigateTo("tournaments");
+                    });
+                }
                 //initSalonPopUp(event.detail.container);we have to initialise peerservise too to the salon pop up so as to pass the peer ID too.
                 initSalonPopUp(
                     event.detail.container, 
@@ -86,6 +112,29 @@ class NimApp {
                     }
                 );
             }
+            const isTournamentView = event.detail &&
+                (event.detail.viewName === "tournament" || event.detail.viewName === "tournaments");
+            if (isTournamentView) {
+                if (!self.tournamentView) {
+                    self.tournamentView = new TournamentView(event.detail.container, {
+                        peerService: self.peerService,
+                        auth: self.auth,
+                        storage: self.storage
+                    });
+                }
+                self.tournamentView.mount();
+            }
+
+            if (event.detail && event.detail.viewName === "arena-player") {
+                self.arenaView = new ArenaView(event.detail.container, {
+                    mode: "player"
+                });
+            }
+            if (event.detail && event.detail.viewName === "arena-spectator") {
+                self.arenaView = new ArenaView(event.detail.container, {
+                    mode: "spectator"
+                });
+            }
         });
 
         //to connect events to navigation
@@ -94,6 +143,16 @@ class NimApp {
 
             if(!viewName) {
                 console.error('Received "app:navigate" without a view name.');
+                return;
+            }
+
+            self._navigateTo(viewName);
+        });
+
+        document.addEventListener("nim:navigate", function (event) {
+            const viewName = event.detail;
+            if (typeof viewName !== "string" || viewName.length === 0) {
+                console.error('Received "nim:navigate" without a view name.');
                 return;
             }
 
@@ -123,15 +182,65 @@ class NimApp {
             self._navigateTo(link.dataset.view);
         });
 
-        const findIfAlreadyLogedIn = self.auth.getUser();
-        let initialView = null;
-        if(findIfAlreadyLogedIn) {
-            self.peerService.start();
-            initialView = "home"
+        const currentUser = self.auth.getUser();
+        const requestedView = new URLSearchParams(window.location.search).get("view");
+        const inviteView = self._getTournamentInviteView(requestedView);
+        if (currentUser) {
+            const peerStarted = self._startP2PForUser();
+            if (inviteView) {
+                self._navigateTo(inviteView);
+            } else if (peerStarted) {
+                self._navigateTo("home");
+            } else {
+                self._navigateTo("replays");
+            }
         } else {
-            initialView = "auth"
+            self._navigateTo("auth");
         }
-        self._navigateTo(initialView);
+    }
+
+    _startP2PForUser() {
+        try {
+            this.peerService.start();
+        } catch (error) {
+            console.error("Unable to start PeerJS; opening replays.", error);
+            this.p2pConnected = false;
+            this._renderP2PStatus(false);
+            this._clearP2PStartupTimer();
+            return false;
+        }
+
+        if (!this.p2pConnected) {
+            this._scheduleP2PStartupFallback();
+        }
+
+        return true;
+    }
+
+    _scheduleP2PStartupFallback() {
+        this._clearP2PStartupTimer();
+        this.p2pStartupTimer = window.setTimeout(() => {
+            this.p2pStartupTimer = null;
+
+            if (
+                this.p2pConnected ||
+                !this.auth.getUser() ||
+                this.viewLoader.currentView !== "home"
+            ) {
+                return;
+            }
+
+            this._navigateTo("replays");
+        }, this.p2pStartupTimeout);
+    }
+
+    _clearP2PStartupTimer() {
+        if (this.p2pStartupTimer === null) {
+            return;
+        }
+
+        window.clearTimeout(this.p2pStartupTimer);
+        this.p2pStartupTimer = null;
     }
 
     _bindKeyboardShortcuts() {
@@ -191,7 +300,20 @@ class NimApp {
         let destination = "auth";
 
         if (currentUser) {
-            if (viewName === "auth" || viewName === "home" || this.p2pConnected || ["stats", "replays", "pdfDocs"].includes(viewName)) {
+            if (
+                viewName === "auth" ||
+                viewName === "home" ||
+                this.p2pConnected ||
+                viewName === "stats" ||
+                viewName === "replays" ||
+                viewName === "pdfDocs" ||
+                viewName === "credits" ||
+                viewName === "community" ||
+                viewName === "tournament" ||
+                viewName === "tournaments" ||
+                viewName === "arena-player" ||
+                viewName === "arena-spectator"
+            ) {
                 destination = viewName;
             } else {
                 destination = "stats";
@@ -349,17 +471,34 @@ class NimApp {
         self.authView.init();
     }
 
+    _getTournamentInviteView(requestedView) {
+        if (requestedView === "tournament" || requestedView === "tournaments") {
+            return "tournaments";
+        }
+        return null;
+    }
+
     _bindGlobalAuthEvents() {
         const self = this;
         self.auth.addEventListener("auth:login", function (event) {
             const user = event.detail;
 
             self._renderPlayerInfo(user);
-            self.peerService.start();
+            const peerStarted = self._startP2PForUser();
+            const requestedView = new URLSearchParams(window.location.search).get("view");
+            const inviteView = self._getTournamentInviteView(requestedView);
+
+            let destination = "replays";
+            if (peerStarted) {
+                destination = "home";
+            }
+            if (inviteView) {
+                destination = inviteView;
+            }
 
             const customEvent = new CustomEvent("app:navigate", {
                 detail: {
-                    view: "home",
+                    view: destination,
                     user: user
                 }
             });
@@ -367,6 +506,7 @@ class NimApp {
         });
 
         self.auth.addEventListener("auth:logout", function () {
+            self._clearP2PStartupTimer();
             self.peerService.stop();
             const customEvent = new CustomEvent("app:navigate", {
                 detail: {

@@ -3,7 +3,10 @@ export class ViewLoader {
     static ROUTES = {
     home: "views/home.html",
     auth: "views/authPage.html",
-    tournament: "views/tournament.html",
+    tournament: "views/tournaments.html",
+    tournaments: "views/tournaments.html",
+    "arena-player": "views/arenajoueur.html",
+    "arena-spectator": "views/arenaspec.html",
     stats: "views/stats.html",
     replays: "views/replays.html",
     community: "views/community.html",

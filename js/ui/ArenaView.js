@@ -2,6 +2,10 @@
  * ArenaView.js — Contrôleur UI de l'arène Joueur / Spectateur et Fin de match (Vanilla JS ES6+)
  * Compatible avec le routeur de index.html : new ArenaView(container, config) et new MatchEndView(container, data)
  */
+import { PlateauNim } from "../models/PlateauNim.js";
+import { ArenaJoueur } from "../models/ArenaJoueur.js";
+import { ArenaSpec } from "../models/ArenaSpec.js";
+
 const RING_CIRCUMFERENCE = 2 * Math.PI * 56; // 351.86
 const MINI_RING_CIRCUMFERENCE = 2 * Math.PI * 29; // 182.21
 
@@ -64,6 +68,33 @@ export class ArenaView {
       ],
     };
 
+    for (let index = 0; index < this.state.players.length; index++) {
+      const player = this.state.players[index];
+      if (!player.id) {
+        player.id = `player-${index + 1}`;
+      }
+    }
+
+    this.controller = config.controller || null;
+    if (this.controller) {
+      this.plateau = this.controller.plateau;
+      this._syncStateFromPlateau();
+    } else {
+      this.plateau = new PlateauNim({
+        matchId: config.matchId,
+        matchType: config.matchType || "local",
+        matchContextId: config.matchContextId || null,
+        mode: this.state.mode,
+        replenishment: this.state.replenishment,
+        rows: this.state.rows,
+        maxRemovePerTurn: this.state.maxRemovePerTurn,
+        players: this.state.players,
+        jokersEnabled: config.jokersEnabled !== false,
+        turnDuration: this.state.turnDuration,
+      });
+    }
+    this.replayJSON = null;
+
     this.timerId = null;
     this.chatChannel =
       typeof BroadcastChannel !== "undefined"
@@ -113,6 +144,7 @@ export class ArenaView {
       actionToast: this.$("#actionToast"),
       toastText: this.$("#toastText"),
       btnCloseToast: this.$("#btnCloseToast"),
+      btnDownloadReplay: this.$("#btnDownloadReplay"),
       leaderboardList: this.$("#leaderboardList"),
       queueList: this.$("#queueList"),
       chatTitle: this.$("#chatTitle"),
@@ -159,7 +191,46 @@ export class ArenaView {
   bindEvents() {
     this.onValidClick = () => this.validateMove();
     this.onJokerClick = () => this.useJoker();
+    this.onControllerUpdate = () => {
+      this._syncStateFromPlateau();
+      this.renderAll();
+    };
+    this.onControllerEnd = (event) => {
+      this._syncStateFromPlateau();
+      if (this.controller.exportReplayJSON) {
+        this.replayJSON = this.controller.exportReplayJSON();
+      } else if (this.controller.lastReplay) {
+        this.replayJSON = this.controller.lastReplay;
+      }
+      if (this.dom.btnDownloadReplay) {
+        this.dom.btnDownloadReplay.hidden = false;
+      }
+      this.endGame(this.makeFakeHash(), false);
+    };
+    this.onSpectatorUpdate = () => {
+      this._syncStateFromPlateau();
+      this.renderAll();
+    };
+    this.onSpectatorEnd = (event) => {
+      this.replayJSON = event.detail.replay;
+      this._syncStateFromPlateau();
+      if (this.dom.btnDownloadReplay) {
+        this.dom.btnDownloadReplay.hidden = false;
+      }
+      this.renderAll();
+    };
+
+    if (this.controller instanceof ArenaJoueur) {
+      this.controller.addEventListener("arena:update", this.onControllerUpdate);
+      this.controller.addEventListener("arena:end", this.onControllerEnd);
+    } else if (this.controller instanceof ArenaSpec) {
+      this.controller.addEventListener("spec:update", this.onSpectatorUpdate);
+      this.controller.addEventListener("spec:action", this.onSpectatorUpdate);
+      this.controller.addEventListener("spec:end", this.onSpectatorEnd);
+    }
+
     this.onAskPlayClick = () => this.requestPlaySlot();
+    this.onDownloadReplayClick = () => this.downloadReplayJSON();
     this.onCloseToastClick = () => {
       if (this.dom.actionToast) this.dom.actionToast.style.visibility = "hidden";
     };
@@ -216,6 +287,9 @@ export class ArenaView {
     this.dom.btnAskPlay?.addEventListener("click", this.onAskPlayClick);
     this.dom.btnQueueAdd?.addEventListener("click", this.onAskPlayClick);
     this.dom.btnCloseToast?.addEventListener("click", this.onCloseToastClick);
+    if (this.dom.btnDownloadReplay) {
+      this.dom.btnDownloadReplay.addEventListener("click", this.onDownloadReplayClick);
+    }
     this.dom.chatForm?.addEventListener("submit", this.onChatSubmit);
     this.dom.hostBtns.forEach((btn) =>
       btn?.addEventListener("click", this.onHostSwitchClick)
@@ -596,8 +670,14 @@ export class ArenaView {
     const current = this.state.players[this.state.activePlayer];
     if (!current.jokerAvailable || this.state.gameOver) return;
 
-    current.jokerAvailable = false;
-    this.state.mode = this.state.mode === "MBOUTMAN" ? "DONMAN" : "MBOUTMAN";
+    try {
+      this.plateau.applyJoker({ playerId: current.id });
+    } catch (error) {
+      this.showToast(error.message);
+      return;
+    }
+
+    this._syncStateFromPlateau();
     this.showToast(
       `${current.name} a activé le JOKER : le mode passe en ${this.state.mode} !`
     );
@@ -617,13 +697,21 @@ export class ArenaView {
     }
 
     const current = this.state.players[this.state.activePlayer];
-    this.state.rows[activeIdx] = Math.max(
-      0,
-      this.state.rows[activeIdx] - removed
-    );
-    this.state.selectedSticks.clear();
-
     const hash = this.makeFakeHash();
+    let outcome;
+    try {
+      outcome = this.plateau.applyMove({
+        playerId: current.id,
+        amount: removed
+      });
+    } catch (error) {
+      this.showToast(error.message);
+      return;
+    }
+
+    this.state.selectedSticks.clear();
+    this._syncStateFromPlateau();
+
     this.state.lastHash = hash;
     if (this.dom.hashBadge) {
       this.dom.hashBadge.textContent = `Hash coup: ${hash} · Vérifié`;
@@ -632,8 +720,8 @@ export class ArenaView {
       this.dom.specHashBadge.textContent = `✓ Hash coup: ${hash} · Empreinte validée`;
     }
 
-    if (this.state.rows.every((r) => r === 0)) {
-      this.endGame(this.state.activePlayer, hash);
+    if (outcome.finished) {
+      this.endGame(hash);
       return;
     }
 
@@ -644,15 +732,20 @@ export class ArenaView {
   }
 
   handleTimeout() {
-    const activeIdx = this.getActiveRowIndex();
     const current = this.state.players[this.state.activePlayer];
-    if (activeIdx >= 0) {
-      this.state.rows[activeIdx] -= 1;
+    const hash = this.makeFakeHash();
+    let outcome;
+    try {
+      outcome = this.plateau.applyTimeout();
+    } catch (error) {
+      this.showToast(error.message);
+      return;
     }
     this.state.selectedSticks.clear();
+    this._syncStateFromPlateau();
 
-    if (this.state.rows.every((r) => r === 0)) {
-      this.endGame(this.state.activePlayer, this.makeFakeHash(), true);
+    if (outcome.finished) {
+      this.endGame(hash, true);
       return;
     }
 
@@ -663,17 +756,15 @@ export class ArenaView {
   }
 
   nextTurn() {
-    this.state.activePlayer = this.state.activePlayer === 0 ? 1 : 0;
     this.state.timeLeft = this.state.turnDuration;
     this.renderAll();
   }
 
-  endGame(lastPlayerIdx, hash, byTimeout = false) {
-    this.state.gameOver = true;
+  endGame(hash, byTimeout = false) {
     clearInterval(this.timerId);
 
-    const winnerIdx =
-      this.state.mode === "DONMAN" ? lastPlayerIdx : 1 - lastPlayerIdx;
+    this._syncStateFromPlateau();
+    const winnerIdx = this.plateau.result.winnerIndex;
     const winner = this.state.players[winnerIdx];
     const loser = this.state.players[1 - winnerIdx];
 
@@ -695,7 +786,50 @@ export class ArenaView {
     this.showToast(
       `Fin de la partie${reason} : ${winner.name} remporte la manche en mode ${this.state.mode} !`
     );
+    this.replayJSON = this.plateau.exportReplayJSON();
+    if (this.dom.btnDownloadReplay) {
+      this.dom.btnDownloadReplay.hidden = false;
+    }
     this.renderAll();
+  }
+
+  _syncStateFromPlateau() {
+    const gameState = this.plateau.getState();
+    this.state.rows = gameState.rows;
+    this.state.mode = gameState.mode;
+    this.state.activePlayer = gameState.activePlayer;
+    this.state.gameOver = gameState.finished;
+
+    for (let index = 0; index < this.state.players.length; index++) {
+      this.state.players[index].jokerAvailable = gameState.jokersAvailable[index];
+    }
+
+    if (gameState.result) {
+      this.state.winnerName = this.state.players[gameState.result.winnerIndex].name;
+    }
+  }
+
+  downloadReplayJSON() {
+    if (!this.replayJSON) {
+      this.showToast("Le replay sera disponible à la fin du match.");
+      return;
+    }
+
+    try {
+      const replayText = JSON.stringify(this.replayJSON, null, 2);
+      const replayBlob = new Blob([replayText], { type: "application/json" });
+      const replayUrl = URL.createObjectURL(replayBlob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = replayUrl;
+      downloadLink.download = `nim-replay-${this.plateau.matchId}.json`;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(replayUrl), 1000);
+    } catch (error) {
+      console.error("Unable to download the match replay.", error);
+      this.showToast("Impossible de télécharger le replay JSON.");
+    }
   }
 
   showToast(message) {
@@ -725,6 +859,9 @@ export class ArenaView {
     this.dom.btnAskPlay?.removeEventListener("click", this.onAskPlayClick);
     this.dom.btnQueueAdd?.removeEventListener("click", this.onAskPlayClick);
     this.dom.btnCloseToast?.removeEventListener("click", this.onCloseToastClick);
+    if (this.dom.btnDownloadReplay) {
+      this.dom.btnDownloadReplay.removeEventListener("click", this.onDownloadReplayClick);
+    }
     this.dom.chatForm?.removeEventListener("submit", this.onChatSubmit);
     this.dom.hostBtns.forEach((btn) =>
       btn?.removeEventListener("click", this.onHostSwitchClick)

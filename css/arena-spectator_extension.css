@@ -1,0 +1,113 @@
+@media (max-height: 760px) {
+  .arena[data-mode="spectator"] .spec-topbar {
+    margin-bottom: 8px;
+  }
+
+  .arena[data-mode="spectator"] .arena-grid {
+    height: calc(100% - 72px);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .arena[data-mode="spectator"] .left-column,
+  .arena[data-mode="spectator"] .right-column {
+    min-height: 0;
+    gap: 8px;
+  }
+
+  .arena[data-mode="spectator"] .arena-center {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .arena[data-mode="spectator"] .player-card {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .arena[data-mode="spectator"] .player-avatar {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+  }
+
+  .arena[data-mode="spectator"] .player-header {
+    margin-bottom: 6px;
+  }
+
+  .arena[data-mode="spectator"] .timer-ring {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 6px;
+  }
+
+  .arena[data-mode="spectator"] .timer-ring svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .arena[data-mode="spectator"] .player-stats {
+    gap: 3px;
+    font-size: 0.78rem;
+  }
+
+  .arena[data-mode="spectator"] .chat-panel,
+  .arena[data-mode="spectator"] .queue-card {
+    padding: 10px;
+  }
+
+  .arena[data-mode="spectator"] .board-shell {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px 14px 8px;
+  }
+
+  .arena[data-mode="spectator"] .board-rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .arena[data-mode="spectator"] .nim-row {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 2px 10px;
+  }
+
+  .arena[data-mode="spectator"] .nim-row-header {
+    margin-bottom: 2px;
+    font-size: 0.7rem;
+    line-height: 1.1;
+  }
+
+  .arena[data-mode="spectator"] .sticks-wrap {
+    min-height: 28px;
+    gap: 12px;
+  }
+
+  .arena[data-mode="spectator"] .stick {
+    height: 28px;
+  }
+
+  .arena[data-mode="spectator"] .rule-pill {
+    margin-bottom: 0;
+    padding: 6px 14px;
+  }
+
+  .arena[data-mode="spectator"] .arena-actions {
+    flex: 0 0 auto;
+    margin-top: 0;
+  }
+
+  .arena[data-mode="spectator"] .btn-ask-play {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}

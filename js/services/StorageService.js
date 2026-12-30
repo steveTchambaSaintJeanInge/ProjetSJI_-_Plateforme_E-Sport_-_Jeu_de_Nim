@@ -2,6 +2,7 @@
 export class StorageService {
     static PROFILES_KEY = "nim_p2p_profiles_v1";
     static ACTIVE_PLAYER_KEY = "nim_p2p_active_player";
+    static TOURNAMENTS_KEY = "nim_p2p_tournaments_v1";
 
     getProfiles() {
         try {
@@ -52,5 +53,25 @@ export class StorageService {
 
     clearActivePlayer() {
         localStorage.removeItem(StorageService.ACTIVE_PLAYER_KEY);
+    }
+
+    getTournaments() {
+        const data = localStorage.getItem(StorageService.TOURNAMENTS_KEY);
+        if (!data) {
+            return [];
+        }
+
+        const parsed = JSON.parse(data);
+        if (!Array.isArray(parsed)) {
+            throw new Error("Saved tournaments must be an array.");
+        }
+        return parsed;
+    }
+
+    saveTournaments(tournaments) {
+        if (!Array.isArray(tournaments)) {
+            throw new Error("Tournaments must be saved as an array.");
+        }
+        localStorage.setItem(StorageService.TOURNAMENTS_KEY, JSON.stringify(tournaments));
     }
 }

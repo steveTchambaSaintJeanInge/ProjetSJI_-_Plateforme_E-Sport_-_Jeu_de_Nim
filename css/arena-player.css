@@ -153,6 +153,15 @@
 
   .arena[data-mode="player"] .arena-grid {
     height: calc(100% - 102px);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .arena[data-mode="player"] .arena-center {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
   }
 
   .arena[data-mode="player"] .player-card {
@@ -182,23 +191,46 @@
   }
 
   .arena[data-mode="player"] .board-shell {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
     padding: 10px 14px 8px;
   }
 
+  .arena[data-mode="player"] .board-rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 4px;
+  }
+
   .arena[data-mode="player"] .nim-row {
-    padding: 6px 10px 8px;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 2px 10px;
+  }
+
+  .arena[data-mode="player"] .nim-row-header {
+    margin-bottom: 2px;
+    font-size: 0.7rem;
+    line-height: 1.1;
   }
 
   .arena[data-mode="player"] .sticks-wrap {
-    min-height: 50px;
+    min-height: 28px;
+    gap: 12px;
   }
 
   .arena[data-mode="player"] .stick {
-    height: 46px;
+    height: 28px;
   }
 
   .arena[data-mode="player"] .arena-actions {
-    margin-top: 8px;
+    flex: 0 0 auto;
+    margin-top: 0;
   }
 
   .arena[data-mode="player"] .btn-action {
@@ -206,7 +238,8 @@
   }
 
   .arena[data-mode="player"] .action-toast {
-    margin-top: 8px;
+    flex: 0 0 auto;
+    margin-top: 0;
     padding: 7px 10px;
   }
 }
@@ -242,6 +275,17 @@
   border: none;
   color: var(--text-muted);
   font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.btn-replay-download {
+  flex-shrink: 0;
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: transparent;
+  color: var(--cyan);
+  font-size: 0.75rem;
   cursor: pointer;
 }
 

@@ -1,5 +1,5 @@
 /*MAIN LAYOUT*/
-main
+main[data-active-view="home"]
 {
     max-width: 1400px;
     /* margin: auto; */
@@ -11,7 +11,7 @@ main
 
 @media(max-width: 900px)
 {
-    main
+    main[data-active-view="home"]
     {
         grid-template-columns: 1fr;
     }
