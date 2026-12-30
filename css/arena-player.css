@@ -131,6 +131,85 @@
   background: linear-gradient(135deg, #0ea5e9, #2563eb);
   box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
 }
+@media (max-height: 760px) {
+  .arena[data-mode="player"] .arena-header {
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .arena[data-mode="player"] .mode-banner {
+    min-width: 460px;
+    padding: 7px 24px;
+  }
+
+  .arena[data-mode="player"] .mode-title {
+    font-size: 1.25rem;
+  }
+
+  .arena[data-mode="player"] .joker-banner {
+    margin-top: 5px;
+    padding: 4px 14px;
+  }
+
+  .arena[data-mode="player"] .arena-grid {
+    height: calc(100% - 102px);
+  }
+
+  .arena[data-mode="player"] .player-card {
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .arena[data-mode="player"] .player-avatar {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 8px;
+  }
+
+  .arena[data-mode="player"] .timer-ring {
+    width: 96px;
+    height: 96px;
+    margin: 2px auto 8px;
+  }
+
+  .arena[data-mode="player"] .timer-ring svg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .arena[data-mode="player"] .player-stats {
+    gap: 3px;
+  }
+
+  .arena[data-mode="player"] .board-shell {
+    padding: 10px 14px 8px;
+  }
+
+  .arena[data-mode="player"] .nim-row {
+    padding: 6px 10px 8px;
+  }
+
+  .arena[data-mode="player"] .sticks-wrap {
+    min-height: 50px;
+  }
+
+  .arena[data-mode="player"] .stick {
+    height: 46px;
+  }
+
+  .arena[data-mode="player"] .arena-actions {
+    margin-top: 8px;
+  }
+
+  .arena[data-mode="player"] .btn-action {
+    padding: 8px 14px;
+  }
+
+  .arena[data-mode="player"] .action-toast {
+    margin-top: 8px;
+    padding: 7px 10px;
+  }
+}
 /* TOAST D'ACTION */
 .action-toast {
   margin: 14px auto 0;
